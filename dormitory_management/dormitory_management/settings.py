@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-60$4&#(kfk^%6u10k)h^^$)xj^(9pf!h@ob8rx0$n0h*qg4hw$'
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "django-insecure-local-only-change-me")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -79,7 +80,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'dormitory_db',
         'USER': 'dormitory_user',
-        'PASSWORD': 'your_password',  # Set the password to an empty string
+        'PASSWORD': os.environ.get("DB_PASSWORD", ""),
         'HOST': 'localhost',
         'PORT': '3306',
         'OPTIONS': {

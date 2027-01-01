@@ -21,7 +21,7 @@ A Django web app for running a university dormitory: students, buildings, rooms,
 ## How to run it locally
 
 1. Install Python 3 and MySQL.
-2. Create a MySQL database named `dormitory_db` and a user named `dormitory_user` with access to it, then set that user's password in `DATABASES` in `dormitory_management/dormitory_management/settings.py`.
+2. Create a MySQL database named `dormitory_db` and a user named `dormitory_user` with access to it, then set the environment variables `DB_PASSWORD` (that user's password) and `DJANGO_SECRET_KEY` (any long random string) before starting the server.
 3. Install the dependencies (there is no requirements file):
 
    ```
