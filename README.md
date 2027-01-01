@@ -1,0 +1,61 @@
+# Dormitory management system
+
+A Django web app for running a university dormitory: students, buildings, rooms, room assignments, payments and maintenance requests, backed by MySQL.
+
+## What it does
+
+- Dashboard with counts of buildings, rooms, students and pending maintenance requests.
+- Tabs for room status, recent students, maintenance requests and recent payments.
+- Add, view, edit and delete students (name, gender, email, contact number, birthdate) from pop-up forms.
+- Assign a student to a building and room. The room is marked Occupied, and deleting the student sets the room back to Available.
+- View and edit rooms (number, floor, type, capacity, status and items).
+- All models (buildings, rooms, students, room assignments, payment types, payment methods, payments, maintenance requests and maintenance logs) are registered in the Django admin, where the records without a dashboard form can be managed.
+
+## Built with
+
+- Python and Django 5.1
+- MySQL
+- HTML, CSS and plain JavaScript (`fetch` calls to JSON endpoints)
+- Font Awesome icons from a CDN
+
+## How to run it locally
+
+1. Install Python 3 and MySQL.
+2. Create a MySQL database named `dormitory_db` and a user named `dormitory_user` with access to it, then set that user's password in `DATABASES` in `dormitory_management/dormitory_management/settings.py`.
+3. Install the dependencies (there is no requirements file):
+
+   ```
+   python -m venv venv
+   venv\Scripts\activate
+   pip install django mysqlclient
+   ```
+
+   On macOS or Linux, activate with `source venv/bin/activate`.
+4. Create the tables and an admin account, then start the server:
+
+   ```
+   cd dormitory_management
+   python manage.py migrate
+   python manage.py createsuperuser
+   python manage.py runserver
+   ```
+
+5. Open http://127.0.0.1:8000/ for the dashboard and http://127.0.0.1:8000/admin/ for the admin.
+
+There is no SQL file. The tables come from the migration in `dormitory/migrations/0001_initial.py`.
+
+## Project structure
+
+- `dormitory_management/manage.py`: Django command line entry point
+- `dormitory_management/dormitory_management/`: settings and root URLs
+- `dormitory_management/dormitory/`: the main app
+  - `models.py`: data models
+  - `views.py`, `urls.py`: dashboard and JSON endpoints under `api/`
+  - `admin.py`: admin registrations
+  - `templates/dormitory/index.html`: dashboard page
+  - `static/dormitory/`: CSS and JavaScript
+- `dormitory_management/dormitor/`: an empty app stub that is not installed
+
+## School project
+
+This was built as a school project.
