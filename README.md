@@ -13,8 +13,8 @@ A Django web app for running a university dormitory: students, buildings, rooms,
 
 ## Built with
 
-- Python and Django 5.1
-- MySQL
+- Python and Django 5.2 (the project was generated with Django 5.1)
+- MySQL, through `mysqlclient`
 - HTML, CSS and plain JavaScript (`fetch` calls to JSON endpoints)
 - Font Awesome icons from a CDN
 
@@ -22,12 +22,12 @@ A Django web app for running a university dormitory: students, buildings, rooms,
 
 1. Install Python 3 and MySQL.
 2. Create a MySQL database named `dormitory_db` and a user named `dormitory_user` with access to it, then set the environment variables `DB_PASSWORD` (that user's password) and `DJANGO_SECRET_KEY` (any long random string) before starting the server.
-3. Install the dependencies (there is no requirements file):
+3. Install the dependencies from `requirements.txt`:
 
    ```
    python -m venv venv
    venv\Scripts\activate
-   pip install django mysqlclient
+   pip install -r requirements.txt
    ```
 
    On macOS or Linux, activate with `source venv/bin/activate`.
@@ -59,6 +59,7 @@ The settings read these environment variables, so nothing secret or machine-spec
 
 ## Project structure
 
+- `requirements.txt`: Python dependencies
 - `dormitory_management/manage.py`: Django command line entry point
 - `dormitory_management/dormitory_management/`: settings and root URLs
 - `dormitory_management/dormitory/`: the main app
