@@ -57,7 +57,6 @@ Run the tests with `python manage.py test dormitory` from the `dormitory_managem
   - `tests.py`: tests for the JSON endpoints
   - `templates/dormitory/index.html`: dashboard page
   - `static/dormitory/`: CSS and JavaScript
-- `dormitory_management/dormitor/`: an empty app stub that is not installed
 
 ## School project
 
