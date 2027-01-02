@@ -1,6 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
 import json
 from .models import *
 from django.db.models import Count
@@ -35,7 +34,6 @@ def dashboard(request):
     
     return render(request, 'dormitory/index.html', context)
 
-@csrf_exempt
 def add_student(request):
     if request.method == 'POST':
         data = json.loads(request.body)
@@ -61,7 +59,6 @@ def add_student(request):
     
     return JsonResponse({'success': False, 'error': 'Invalid request method'})
 
-@csrf_exempt
 def assign_room(request):
     if request.method == 'POST':
         try:
@@ -122,7 +119,6 @@ def assign_room(request):
     
     return JsonResponse({'success': False, 'error': 'Invalid request method'})
 
-@csrf_exempt
 def get_available_rooms(request):
     if request.method == 'GET':
         building_id = request.GET.get('building_id')
@@ -136,7 +132,6 @@ def get_available_rooms(request):
     
     return JsonResponse({'success': False, 'error': 'Invalid request method'})
 
-@csrf_exempt
 def get_room(request, room_id):
     room_id = room_id.replace('R', '')
     try:
@@ -157,7 +152,6 @@ def get_room(request, room_id):
     except Room.DoesNotExist:
         return JsonResponse({'success': False, 'error': 'Room not found'})
 
-@csrf_exempt
 def update_room(request, room_id):
     if request.method == 'POST':
         try:
@@ -181,7 +175,6 @@ def update_room(request, room_id):
     
     return JsonResponse({'success': False, 'error': 'Invalid request method'})
 
-@csrf_exempt
 def get_student(request, student_id):
     student_id = student_id.replace('S', '')
     student = get_object_or_404(Student, student_id=student_id)
@@ -199,7 +192,6 @@ def get_student(request, student_id):
     
     return JsonResponse({'success': True, 'student': student_data})
 
-@csrf_exempt
 def update_student(request, student_id):
     if request.method == 'POST':
         try:
@@ -224,7 +216,6 @@ def update_student(request, student_id):
     
     return JsonResponse({'success': False, 'error': 'Invalid request method'})
 
-@csrf_exempt
 def delete_student(request, student_id):
     if request.method == 'POST':
         try:
